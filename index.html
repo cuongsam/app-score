@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <title>Ghi Điểm</title>
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+    <!-- SETUP -->
+    <div id="page-setup">
+        <div class="card">
+            <h2>⚙️ Thiết lập</h2>
+            <label>Số người chơi</label>
+            <div>
+                <div class="n-row">
+                    <button class="n-btn" onclick="changeN(-1)">−</button>
+                    <span class="n-val" id="n-display">4</span>
+                    <button class="n-btn" onclick="changeN(1)">+</button>
+                </div>
+                <label>Điểm mỗi ván</label>
+                <div class="val-row">
+                    <div class="val-box">
+                        <label>Cá Nước</label>
+                        <input type="number" id="val-phu" value="1">
+                    </div>
+                    <div class="val-box">
+                        <label>Tới</label>
+                        <input type="number" id="val-toi" value="2">
+                    </div>
+                </div>
+            </div>
+            <label>Tên người chơi</label>
+            
+            <div id="player-inputs"></div>
+            <button class="btn btn-primary" onclick="startGame()">🚀 Bắt đầu</button>
+        </div>
+    </div>
+
+    <!-- GAME -->
+    <div id="page-game" class="hidden">
+        <!-- loại ván -->
+        <div class="card">
+            <h2>🎯 Ván <span id="round-num">1</span></h2>
+            <div class="sec-label">Loại ván</div>
+            <div class="type-group">
+                <div class="type-opt sel-toi" id="opt-toi" onclick="selectType('toi')">Tới</div>
+                <div class="type-opt" id="opt-giet" onclick="selectType('giet')">Giết </div>
+            </div>
+        </div>
+
+        <!-- người tới/giết -->
+        <div class="card">
+            <div class="sec-label" id="label-chinh">Người Tới</div>
+            <div class="p-grid" id="radio-chinh"></div>
+        </div>
+
+        <!-- cá nước -->
+        <div class="card">
+            <div class="sec-label">Cá Nước</div>
+            <div class="p-grid" id="radio-phu"></div>
+        </div>
+        <div style="display:flex;gap:4px;margin-top:10px">
+            <button class="btn btn-primary" style="margin-bottom:10px" onclick="addRound()">✅ Xác nhận</button>
+        </div>
+
+        <!-- bảng điểm -->
+        <div class="card">
+            <h2>📊 Bảng điểm</h2>
+            <div class="score-wrap">
+                <table class="score-table">
+                    <thead>
+                        <tr id="score-head"></tr>
+                    </thead>
+                    <tbody id="score-body"></tbody>
+                    <tfoot>
+                        <tr class="totals-row" id="score-foot"></tr>
+                    </tfoot>
+                </table>
+            </div>
+            <div class="pagination">
+                <button class="pg-btn" id="pg-prev" onclick="changePage(-1)">◀ Trước</button>
+                <span class="pg-info" id="pg-info"></span>
+                <button class="pg-btn" id="pg-next" onclick="changePage(1)">Sau ▶</button>
+            </div>
+            <div id="check-msg"></div>
+        </div>
+
+        <!-- lịch sử & controls -->
+        <div class="card">
+            <button class="history-toggle" onclick="toggleHistory()" id="hist-btn">📋 Xem lịch sử ▾</button>
+            <div class="history-content" id="history-content">
+                <div id="history-list" style="margin-top:8px"></div>
+            </div>
+            <div style="display:flex;gap:4px;margin-top:8px">
+                <button class="btn btn-secondary" style="flex:1" onclick="undoRound()">↩️ Delete</button>
+                <button class="btn btn-secondary" style="flex:1" onclick="resetGame()">🔄 Reset</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Modal -->
+    <div id="custom-modal" class="modal-overlay">
+        <div class="modal-box">
+            <div class="modal-icon" id="modal-icon">⚠️</div>
+            <div class="modal-message" id="modal-message">Message</div>
+            <div class="modal-buttons" id="modal-buttons">
+                <button class="modal-btn modal-btn-ok" onclick="closeModal()">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
