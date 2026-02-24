@@ -514,6 +514,17 @@
             line-height: 1.4;
         }
 
+        .modal-message input {
+            margin-top: 10px;
+            transition: border-color 0.2s ease;
+        }
+
+        .modal-message input:focus {
+            outline: none;
+            border-color: #e94560 !important;
+            box-shadow: 0 0 0 2px rgba(233, 69, 96, 0.2);
+        }
+
         .modal-buttons {
             display: flex;
             gap: 10px;
